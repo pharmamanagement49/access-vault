@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Access Vault — Dashboard</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark small">AV</div>
+      <h1>Access Vault</h1>
+      <span class="ws-dot" id="wsDot" title="Live connection status"></span>
+      <div class="spacer"></div>
+      <span id="whoami" class="muted"></span>
+      <button id="logoutBtn" class="ghost-btn">Logout</button>
+    </header>
+
+    <nav class="tabbar">
+      <button class="tab-btn active" data-tab="doors">Doors</button>
+      <button class="tab-btn" data-tab="controllers">Controllers</button>
+      <button class="tab-btn" data-tab="persons">People &amp; Cards</button>
+      <button class="tab-btn" data-tab="events">Event Log</button>
+      <button class="tab-btn" data-tab="users">Dashboard Users</button>
+    </nav>
+
+    <main class="content">
+
+      <section id="tab-doors" class="tab-panel active">
+        <div class="panel-header">
+          <h2>Doors</h2>
+          <button class="primary-btn" id="addDoorBtn">+ Add Door</button>
+        </div>
+        <div id="doorGrid" class="card-grid"></div>
+      </section>
+
+      <section id="tab-controllers" class="tab-panel">
+        <div class="panel-header">
+          <h2>Controllers (C3-460)</h2>
+          <button class="primary-btn" id="addControllerBtn">+ Add Controller</button>
+        </div>
+        <table class="data-table" id="controllerTable">
+          <thead><tr><th>Name</th><th>Model</th><th>IP</th><th>Serial</th><th>Status</th><th>Last Seen</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="tab-persons" class="tab-panel">
+        <div class="panel-header">
+          <h2>People &amp; Cards</h2>
+          <button class="primary-btn" id="addPersonBtn">+ Add Person</button>
+        </div>
+        <table class="data-table" id="personTable">
+          <thead><tr><th>Name</th><th>Employee Code</th><th>Card No.</th><th>Department</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="tab-events" class="tab-panel">
+        <div class="panel-header"><h2>Event Log <span class="muted" style="font-weight:400">(live)</span></h2></div>
+        <table class="data-table" id="eventTable">
+          <thead><tr><th>Time</th><th>Door</th><th>Person</th><th>Event</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="tab-users" class="tab-panel">
+        <div class="panel-header">
+          <h2>Dashboard Users</h2>
+          <button class="primary-btn" id="addUserBtn">+ Add User</button>
+        </div>
+        <table class="data-table" id="userTable">
+          <thead><tr><th>Username</th><th>Name</th><th>Role</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="modalRoot"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

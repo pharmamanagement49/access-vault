@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: access_vault
+      POSTGRES_USER: access_vault
+      POSTGRES_PASSWORD: change_this_db_password
+    volumes:
+      - av_pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      PORT: 4000
+      NODE_ENV: production
+      JWT_SECRET: change_this_to_a_long_random_secret_key
+      JWT_EXPIRES_IN: 12h
+      DATABASE_URL: postgresql://access_vault:change_this_db_password@db:5432/access_vault
+      PGSSL: "false"
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: ChangeMe@123
+      ADMIN_NAME: Administrator
+      CORS_ORIGIN: "*"
+    ports:
+      - "4000:4000"
+
+volumes:
+  av_pgdata:
